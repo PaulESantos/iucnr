@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# iucnr <a href="https://paulesantos.github.io/iucnr/"><img src="man/figures/logo.png" align="right" height="139" alt="iucnr website" /></a>
+# iucnr
 
 <!-- badges: start -->
 
@@ -10,6 +10,8 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 [![R-CMD-check](https://github.com/PaulESantos/iucnr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/PaulESantos/iucnr/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/PaulESantos/iucnr/branch/main/graph/badge.svg)](https://app.codecov.io/gh/PaulESantos/iucnr)
+[![](https://cranlogs.r-pkg.org/badges/grand-total/iucnr?color=green)](https://cran.r-project.org/package=iucnr)
+[![](https://cranlogs.r-pkg.org/badges/last-week/iucnr?color=green)](https://cran.r-project.org/package=iucnr)
 <!-- badges: end -->
 
 Welcome to `iucnr`, an R package designed for researchers, ecologists,
@@ -264,6 +266,22 @@ For package citation in R:
 
 ``` r
 citation("iucnr")
+#> To cite iucnr in publications use:
+#> 
+#>   Santos-Andrade Paul E. (2026). iucnr: IUCN Red List Data.
+#> 
+#> A BibTeX entry for LaTeX users is
+#> 
+#>   @Manual{,
+#>     author = {Paul E. Santos Andrade},
+#>     title = {iucnr: IUCN Red List Data},
+#>     year = {2026},
+#>     url = {https://paulesantos.github.io/iucnr/},
+#>   }
+#> 
+#> To cite the IUCN dataset, please use: IUCN. 2026. The IUCN Red List of
+#> Threatened Species. Version 2026-1. Data retrieved from GBIF
+#> (https://www.gbif.org/dataset/19491596-35ae-4a91-9a98-85cf505f1bd3).
 ```
 
 ------------------------------------------------------------------------

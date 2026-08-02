@@ -15,12 +15,14 @@ library(dplyr)
 library(iucnr)
 ```
 
-# iucnr <a href="https://paulesantos.github.io/iucnr/"><img src="man/figures/logo.png" align="right" height="139" alt="iucnr website" /></a>
+# iucnr 
 
 <!-- badges: start -->
 [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![R-CMD-check](https://github.com/PaulESantos/iucnr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/PaulESantos/iucnr/actions/workflows/R-CMD-check.yaml)
 [![Codecov test coverage](https://codecov.io/gh/PaulESantos/iucnr/branch/main/graph/badge.svg)](https://app.codecov.io/gh/PaulESantos/iucnr)
+[![](https://cranlogs.r-pkg.org/badges/grand-total/iucnr?color=green)](https://cran.r-project.org/package=iucnr)
+[![](https://cranlogs.r-pkg.org/badges/last-week/iucnr?color=green)](https://cran.r-project.org/package=iucnr)
 <!-- badges: end -->
 
 Welcome to `iucnr`, an R package designed for researchers, ecologists, and conservationists to query and integrate data from the **IUCN Red List of Threatened Species** efficiently and offline.
