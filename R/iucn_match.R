@@ -88,12 +88,12 @@ iucn_match <- function(splist) {
   taxon_dt <- data.table::as.data.table(iucnrdata::iucn_taxon)
   taxon_dt[, binomial := dplyr::if_else(!is.na(genus) & !is.na(specificEpithet), paste(genus, specificEpithet), scientificName)]
 
-  dist_dt <- data.table::as.data.table(iucnrdata::iucn_distribution)
+  threat_dt <- data.table::as.data.table(iucnrdata::iucn_threatstatus)
 
-  dist_summary <- dist_dt[!is.na(threatStatus) & threatStatus != "", .(redlist_category = threatStatus[1]), by = taxonID]
+  threat_summary <- threat_dt[!is.na(threatStatus) & threatStatus != "", .(redlist_category = threatStatus[1]), by = taxonID]
 
-  taxon_sciname <- merge(taxon_dt[, .(species_key = scientificName, taxonID)], dist_summary, by = "taxonID", all.x = TRUE)
-  taxon_binomial <- merge(taxon_dt[, .(species_key = binomial, taxonID)], dist_summary, by = "taxonID", all.x = TRUE)
+  taxon_sciname <- merge(taxon_dt[, .(species_key = scientificName, taxonID)], threat_summary, by = "taxonID", all.x = TRUE)
+  taxon_binomial <- merge(taxon_dt[, .(species_key = binomial, taxonID)], threat_summary, by = "taxonID", all.x = TRUE)
 
   taxon_info <- unique(data.table::rbindlist(list(taxon_sciname, taxon_binomial)))
   taxon_info[, internal_taxon_id := taxonID]

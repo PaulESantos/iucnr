@@ -16,3 +16,4 @@
 ^\.agents$
 ^source-data$
 ^deprecated$
+^scripts$

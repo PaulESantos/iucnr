@@ -3,6 +3,7 @@
 export(filter_iucn_genus)
 export(genus_exact_match)
 export(genus_fuzzy_match)
+export(get_iucn_by_taxonomy)
 export(get_iucn_common_name)
 export(get_iucn_status)
 export(iucn_match)
