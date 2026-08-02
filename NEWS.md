@@ -1,3 +1,10 @@
+# iucnr 0.0.3
+
+* Updated package version to `0.0.3`.
+* Updated `iucnrdata` installation instructions across `README.Rmd`, `README.md`, and package startup messages to use R-Universe (`install.packages('iucnrdata', repos = c('https://paulesantos.r-universe.dev', 'https://cloud.r-project.org'))`).
+* Converted `README.Rmd` code chunks into executable R chunks evaluated during rendering.
+* Updated `Additional_repositories` field in `DESCRIPTION` to `https://paulesantos.r-universe.dev`.
+
 # iucnr 0.0.2
 
 * Updated package compatibility for `iucnrdata` schema (version 2026-1) based on GBIF dataset.

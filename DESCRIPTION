@@ -1,6 +1,6 @@
 Package: iucnr
 Title: Match Species Names to 'IUCN' Red List Data
-Version: 0.0.2
+Version: 0.0.3
 Authors@R: 
     person("Paul Efren", "Santos Andrade", ,
     "paulefrens@gmail.com", role = c("aut", "cre", "cph"),
@@ -31,5 +31,5 @@ Suggests:
     testthat (>= 3.0.0),
     iucnrdata
 Additional_repositories:
-    https://paulesantos.github.io/iucnrdata/
+    https://paulesantos.r-universe.dev
 Config/roxygen2/version: 8.0.0

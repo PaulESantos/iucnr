@@ -79,9 +79,8 @@ iucnr_attach_message <- function() {
   if (!iucnr_available) {
     cli::cli_abort(c(
       "The package {.code iucnrdata} is not installed.",
-      "You should either:",
-      "*" = "run {.code pak::pak('PaulESantos/iucnrdata')}",
-      "*" = "pass a local iucn_data using {.var iucn_data}"
+      "i" = "Install it from R-Universe using:",
+      "*" = "{.code install.packages('iucnrdata', repos = c('https://paulesantos.r-universe.dev', 'https://cloud.r-project.org'))}"
     ))
   }
 }
@@ -102,17 +101,10 @@ iucnr_attach_message <- function() {
 
 #' @keywords internal
 unavailable_msg <- function() {
-  options <- c(
-    "run `pak::pak('PaulESantos/iucnrdata')`"
-  )
-  options <- paste0(
-    "\t", cli::symbol$bullet, " ", options,
-    collapse = "\n"
-  )
-
+  cmd <- "install.packages('iucnrdata', repos = c('https://paulesantos.r-universe.dev', 'https://cloud.r-project.org'))"
   paste("The package `iucnrdata` is not installed.",
-        "You will need to:",
-        options,
+        "To install it, run:",
+        paste0("\t", cli::symbol$bullet, " ", cmd),
         sep = "\n"
   )
 }
