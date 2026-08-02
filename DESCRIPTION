@@ -1,0 +1,35 @@
+Package: iucnr
+Title: Match Species Names to 'IUCN' Red List Data
+Version: 0.0.2
+Authors@R: 
+    person("Paul Efren", "Santos Andrade", ,
+    "paulefrens@gmail.com", role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0002-6635-0375"))
+Description: Facilitates matching species names with the International Union for Conservation of Nature ('IUCN') Red List of Threatened Species data. Streamlines determining conservation statuses and vernacular names through exact and fuzzy taxonomic matching. Designed to support biodiversity research and conservation planning relying on local data from the 'iucnrdata' package.
+License: MIT + file LICENSE
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 8.0.0
+URL: https://github.com/PaulESantos/iucnr, https://paulesantos.github.io/iucnr/
+BugReports: https://github.com/PaulESantos/iucnr/issues
+Depends: 
+    R (>= 4.1.0)
+LazyData: true
+LazyDataCompression: xz
+Imports: 
+    assertthat,
+    cli,
+    data.table,
+    dplyr,
+    fuzzyjoin,
+    lifecycle,
+    stringr,
+    tibble
+Suggests: 
+    rlang,
+    testthat (>= 3.0.0),
+    iucnrdata
+Additional_repositories:
+    https://paulesantos.github.io/iucnrdata/
+Config/roxygen2/version: 8.0.0
