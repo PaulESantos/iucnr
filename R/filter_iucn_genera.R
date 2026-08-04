@@ -12,6 +12,9 @@
 #' @param splist A character vector containing the species names to be processed.
 #' Each name should include the genus and species (e.g., "Panthera uncia").
 #'
+#' @param verbose Logical value indicating whether to print informative messages.
+#' Defaults to `getOption("iucnr.verbose", FALSE)`.
+#'
 #' @return A tibble with the following columns:
 #' - `submitted_name`: The original species name submitted.
 #' - `or_genus_name`: The genus extracted from the submitted name.
@@ -31,8 +34,10 @@
 #' @examplesIf requireNamespace("iucnrdata", quietly = TRUE)
 #' filter_iucn_genus(c("Panthera uncia", "Cedrela odorata"))
 #' @export
-filter_iucn_genus <- function(splist) {
-  cli::cli_h1("Matching names to IUCN genus list")
+filter_iucn_genus <- function(splist, verbose = getOption("iucnr.verbose", FALSE)) {
+  if (.is_verbose(verbose)) {
+    cli::cli_h1("Matching names to IUCN genus list")
+  }
   # Preprocess the species list
   df <- format_df(splist)
 
@@ -97,16 +102,18 @@ filter_iucn_genus <- function(splist) {
   unmatched_count <- nrow(unmatched)
 
   # Generate informative messages
-  if (unmatched_count == 0) {
-    cli::cli_inform(c(
-      "v" = "All input genera were matched successfully ({exact_matches} exact, {fuzzy_matches} fuzzy)."
-    ))
-  } else {
-    unmatched_splist <- unmatched$submitted_name |> unique()
-    cli::cli_inform(c(
-      "i" = "{exact_matches} genera matched exactly, {fuzzy_matches} matched using fuzzy matching.",
-      "!" = "Unmatched input: {.val {unmatched_splist}}"
-    ))
+  if (.is_verbose(verbose)) {
+    if (unmatched_count == 0) {
+      cli::cli_inform(c(
+        "v" = "All input genera were matched successfully ({exact_matches} exact, {fuzzy_matches} fuzzy)."
+      ))
+    } else {
+      unmatched_splist <- unmatched$submitted_name |> unique()
+      cli::cli_inform(c(
+        "i" = "{exact_matches} genera matched exactly, {fuzzy_matches} matched using fuzzy matching.",
+        "!" = "Unmatched input: {.val {unmatched_splist}}"
+      ))
+    }
   }
 
 

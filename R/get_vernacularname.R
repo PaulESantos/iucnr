@@ -13,6 +13,8 @@
 #' @param format A character string specifying the output format. Options are:
 #'   - `"vect"`: Returns a vector of common names.
 #'   - `"tbl"`: Returns a tibble with species details and their vernacular names. Default is `"tbl"`.
+#' @param verbose Logical value indicating whether to print informative messages.
+#' Defaults to `getOption("iucnr.verbose", FALSE)`.
 #'
 #' @return Depending on the `format` argument:
 #'   - If `"vect"`, a character vector of common names.
@@ -32,7 +34,7 @@
 #' print(common_names)
 #'
 #' @export
-get_iucn_common_name <- function(splist, format = "vect") {
+get_iucn_common_name <- function(splist, format = "vect", verbose = getOption("iucnr.verbose", FALSE)) {
   valid_formats <- c("vect", "tbl")
 
   # Validate `splist` input
@@ -53,11 +55,13 @@ get_iucn_common_name <- function(splist, format = "vect") {
     stringr::str_trim() |>
     stringr::str_to_sentence()
 
-  result <- iucn_match(splist = clean_splist)
+  result <- iucn_match(splist = clean_splist, verbose = verbose)
 
-  cli::cli_h1("Verifying IUCN data for common names.")
+  if (.is_verbose(verbose)) {
+    cli::cli_h1("Verifying IUCN data for common names.")
+  }
 
-  vernacular_dt <- data.table::as.data.table(iucnrdata::iucn_vernacularname)
+  vernacular_dt <- .get_cached_vernacular_dt()
   target_ids <- unique(result$internal_taxon_id[!is.na(result$internal_taxon_id)])
 
   filtered_vernacular <- vernacular_dt[taxonID %in% target_ids & isPreferredName == TRUE, .(taxonID, common_name = vernacularName, language)]

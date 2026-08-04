@@ -27,7 +27,7 @@
 #' genus_exact_match(df)
 #' @export
 genus_exact_match <- function(df) {
-  iucn_genus_dt <- data.table::as.data.table(iucnr::iucn_genus)
+  iucn_genus_dt <- .get_cached_genus_dt()
 
   assertthat::assert_that(all(c('or_genus_name') %in% colnames(df)))
 
@@ -37,7 +37,7 @@ genus_exact_match <- function(df) {
 
   df_dt <- data.table::as.data.table(df)
 
-  matched_names <- unique(iucn_genus_dt[genus_name %in% df_dt$or_genus_name]$genus_name)
+  matched_names <- unique(iucn_genus_dt[df_dt, on = .(genus_name = or_genus_name), nomatch = NULL]$genus_name)
 
   matched <- df_dt[or_genus_name %in% matched_names]
   if (nrow(matched) > 0) {

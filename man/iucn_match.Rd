@@ -4,10 +4,13 @@
 \alias{iucn_match}
 \title{Perform IUCN species matching at genus and species levels}
 \usage{
-iucn_match(splist)
+iucn_match(splist, verbose = getOption("iucnr.verbose", FALSE))
 }
 \arguments{
 \item{splist}{A dataframe or character vector containing species names to be matched.}
+
+\item{verbose}{Logical value indicating whether to print informative messages.
+Defaults to \code{getOption("iucnr.verbose", FALSE)}.}
 }
 \value{
 A dataframe with the following columns:

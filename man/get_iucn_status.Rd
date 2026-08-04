@@ -4,7 +4,11 @@
 \alias{get_iucn_status}
 \title{Retrieve Conservation Status of Species}
 \usage{
-get_iucn_status(splist, format = "vect")
+get_iucn_status(
+  splist,
+  format = "vect",
+  verbose = getOption("iucnr.verbose", FALSE)
+)
 }
 \arguments{
 \item{splist}{A character vector containing species names to search for in the \code{iucn_data} dataset.}
@@ -14,6 +18,9 @@ get_iucn_status(splist, format = "vect")
 \item \code{"vect"}: Returns a vector of conservation statuses.
 \item \code{"tbl"}: Returns a tibble with species names and conservation statuses. Default is \code{"vect"}.
 }}
+
+\item{verbose}{Logical value indicating whether to print informative messages.
+Defaults to \code{getOption("iucnr.verbose", FALSE)}.}
 }
 \value{
 A vector or tibble, depending on the specified format, with species names and their corresponding conservation statuses.

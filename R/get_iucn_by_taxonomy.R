@@ -40,9 +40,8 @@ get_iucn_by_taxonomy <- function(kingdom = NULL,
                                  format = "tbl") {
   valid_formats <- c("tbl", "vect")
 
-  # Ensure iucn data is available and fresh
+  # Ensure iucn data is available
   .iucnr_available()
-  .iucnr_fresh()
 
   # Validate that at least one taxonomic rank argument is supplied
   if (is.null(kingdom) && is.null(phylum) && is.null(class) &&
@@ -61,9 +60,9 @@ get_iucn_by_taxonomy <- function(kingdom = NULL,
     ))
   }
 
-  # Load datasets as data.tables
-  taxon_dt <- data.table::as.data.table(iucnrdata::iucn_taxon)
-  threat_dt <- data.table::as.data.table(iucnrdata::iucn_threatstatus)
+  # Load datasets as cached data.tables
+  taxon_dt <- .get_cached_taxon_dt()
+  threat_dt <- .get_cached_threat_dt()
 
   # Filter taxonomic hierarchy using distinct argument values
   filtered_taxon <- taxon_dt

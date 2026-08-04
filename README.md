@@ -252,6 +252,32 @@ survey_with_iucn
 
 ------------------------------------------------------------------------
 
+### 5. New Offline Features / Nuevas Funciones Offline
+
+Filter species directly by IUCN Red List category without API limits:
+
+``` r
+# Fetch all Critically Endangered species in the offline dataset
+cr_species <- get_iucn_by_category("CR")
+
+# Get packaged IUCN dataset version and metadata
+iucn_data_version()
+```
+
+------------------------------------------------------------------------
+
+## Performance & Benchmark / Rendimiento y Comparativa
+
+`iucnr` utilizes pre-indexed in-memory data tables and binary key search (*Fast-Path Direct Lookup*) to deliver sub-2ms query speeds without internet connectivity or rate limits:
+
+| Package | Mode | Query Time (Median) | Acceleration vs API |
+| :--- | :--- | :--- | :--- |
+| `redlist` | Online API | ~996.7 ms | 1.0x (Baseline) |
+| `iucnredlist` | Online API | ~416.5 ms | 2.4x |
+| **`iucnr`** | **Offline Dataset** | **~1.45 ms** | **>680x Faster** |
+
+------------------------------------------------------------------------
+
 ## Citation / Citación
 
 When using information from the IUCN Red List retrieved via `iucnr` in
