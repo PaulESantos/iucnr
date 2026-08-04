@@ -11,6 +11,8 @@
 #' @param format A character string specifying the output format. Options are:
 #'   - `"vect"`: Returns a vector of conservation statuses.
 #'   - `"tbl"`: Returns a tibble with species names and conservation statuses. Default is `"vect"`.
+#' @param verbose Logical value indicating whether to print informative messages.
+#' Defaults to `getOption("iucnr.verbose", FALSE)`.
 #' @return A vector or tibble, depending on the specified format, with species names and their corresponding conservation statuses.
 #'   If no match is found for a species, it will return `"no match found"`.
 #' @export
@@ -19,12 +21,11 @@
 #' result <- get_iucn_status(splist = species, format = "tbl")
 #' print(result)
 
-get_iucn_status <- function(splist, format = "vect") {
+get_iucn_status <- function(splist, format = "vect", verbose = getOption("iucnr.verbose", FALSE)) {
   valid_formats <- c("tbl", "vect")
 
-  # Ensure iucn data is available and fresh
+  # Ensure iucn data is available
   .iucnr_available()
-  .iucnr_fresh()
 
   # Validate `splist` input
   if (missing(splist) || !is.character(splist) || length(splist) == 0) {
@@ -46,7 +47,7 @@ get_iucn_status <- function(splist, format = "vect") {
     stringr::str_to_sentence()
 
   # Match species names in the IUCN dataset
-  result <- iucn_match(splist = clean_splist)
+  result <- iucn_match(splist = clean_splist, verbose = verbose)
 
   # Return based on the specified format
   if (format == "vect") {

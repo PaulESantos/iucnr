@@ -11,8 +11,8 @@ Facilitates matching species names with the International Union for Conservation
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/PaulESantos/iucnr}
   \item \url{https://paulesantos.github.io/iucnr/}
+  \item \url{https://github.com/PaulESantos/iucnr}
   \item Report bugs at \url{https://github.com/PaulESantos/iucnr/issues}
 }
 

@@ -45,3 +45,16 @@ test_that("get_iucn_status retorna vector o tibble cuando iucnrdata esta disponi
   expect_true("submitted_name" %in% names(res_tbl))
   expect_true("redlist_category" %in% names(res_tbl))
 })
+
+test_that("get_iucn_status respeta verbose = FALSE y silenciamiento global", {
+  skip_if_not_installed("iucnrdata")
+
+  species <- c("Panthera uncia")
+
+  expect_silent(get_iucn_status(splist = species, format = "vect", verbose = FALSE))
+
+  withr::with_options(list(iucnr.verbose = FALSE), {
+    expect_silent(get_iucn_status(splist = species, format = "vect"))
+  })
+})
+

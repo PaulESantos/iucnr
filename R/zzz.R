@@ -61,7 +61,8 @@ iucnr_attach_message <- function() {
 .onLoad <- function(libname, pkgname) {
   opt <- options()
   opt_iucnr <- list(
-    iucnr.show_progress = TRUE
+    iucnr.show_progress = TRUE,
+    iucnr.verbose = FALSE
   )
   to_set <- !(names(opt_iucnr) %in% names(opt))
   if (any(to_set)) options(opt_iucnr[to_set])

@@ -4,11 +4,14 @@
 \alias{filter_iucn_genus}
 \title{Filter and Match Genera from a Species List}
 \usage{
-filter_iucn_genus(splist)
+filter_iucn_genus(splist, verbose = getOption("iucnr.verbose", FALSE))
 }
 \arguments{
 \item{splist}{A character vector containing the species names to be processed.
 Each name should include the genus and species (e.g., "Panthera uncia").}
+
+\item{verbose}{Logical value indicating whether to print informative messages.
+Defaults to \code{getOption("iucnr.verbose", FALSE)}.}
 }
 \value{
 A tibble with the following columns:

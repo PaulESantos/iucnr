@@ -27,9 +27,12 @@ Imports:
     stringr,
     tibble
 Suggests: 
+    knitr,
+    rmarkdown,
     rlang,
     testthat (>= 3.0.0),
     iucnrdata
+VignetteBuilder: knitr
 Additional_repositories:
     https://paulesantos.r-universe.dev
 Config/roxygen2/version: 8.0.0

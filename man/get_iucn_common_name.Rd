@@ -4,7 +4,11 @@
 \alias{get_iucn_common_name}
 \title{Retrieve Vernacular (Common) Names for Species}
 \usage{
-get_iucn_common_name(splist, format = "vect")
+get_iucn_common_name(
+  splist,
+  format = "vect",
+  verbose = getOption("iucnr.verbose", FALSE)
+)
 }
 \arguments{
 \item{splist}{A character vector containing the scientific names of species
@@ -15,6 +19,9 @@ for which vernacular names are to be retrieved.}
 \item \code{"vect"}: Returns a vector of common names.
 \item \code{"tbl"}: Returns a tibble with species details and their vernacular names. Default is \code{"tbl"}.
 }}
+
+\item{verbose}{Logical value indicating whether to print informative messages.
+Defaults to \code{getOption("iucnr.verbose", FALSE)}.}
 }
 \value{
 Depending on the \code{format} argument:

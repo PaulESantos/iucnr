@@ -43,9 +43,10 @@ navbar:
 
 reference:
   - title: "Core IUCN Query Functions"
-    desc: "Primary user-facing functions to retrieve conservation statuses and common names."
+    desc: "Primary user-facing functions to retrieve conservation statuses, categories, and common names."
     contents:
       - get_iucn_status
+      - get_iucn_by_category
       - get_iucn_common_name
       - get_iucn_by_taxonomy
       - iucn_match
@@ -63,11 +64,13 @@ reference:
       - species_direct_match
       - species_fuzzy_match
 
-  - title: "Internal Datasets & Helpers"
-    desc: "Bundled genus reference data."
+  - title: "Package Utilities & Data"
+    desc: "System metadata and bundled reference data."
     contents:
+      - iucn_data_version
       - iucn_genus
 
 development:
   mode: release
+
 

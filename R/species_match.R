@@ -10,11 +10,10 @@
 #' species_fuzzy_match(df)
 #' @export
 species_fuzzy_match <- function(df) {
-  taxon_dt <- data.table::as.data.table(iucnrdata::iucn_taxon)
+  taxon_dt <- .get_cached_taxon_dt()
   valid_genera <- unique(df$matched_genus[!is.na(df$matched_genus)])
 
   splist_genus_dt <- taxon_dt[genus %in% valid_genera]
-  splist_genus_dt[, binomial := dplyr::if_else(!is.na(genus) & !is.na(specificEpithet), paste(genus, specificEpithet), scientificName)]
   splist_genus_dt[, species_match_name := binomial]
 
   splist_genus <- tibble::as_tibble(splist_genus_dt[, .(genus, species_match_name)]) |> dplyr::distinct()
@@ -98,15 +97,14 @@ species_fuzzy_match <- function(df) {
 #' species_direct_match(df)
 #' @export
 species_direct_match <- function(df) {
-  taxon_dt <- data.table::as.data.table(iucnrdata::iucn_taxon)
+  taxon_dt <- .get_cached_taxon_dt()
   valid_genera <- unique(df$matched_genus[!is.na(df$matched_genus)])
   splist_genus <- taxon_dt[genus %in% valid_genera]
-  splist_genus[, binomial := dplyr::if_else(!is.na(genus) & !is.na(specificEpithet), paste(genus, specificEpithet), scientificName)]
 
   df_dt <- data.table::as.data.table(df)
 
-  matched_scinames <- splist_genus[scientificName %in% df_dt$submitted_name, .(submitted_name = scientificName, matched_species = scientificName)]
-  matched_binomials <- splist_genus[binomial %in% df_dt$submitted_name, .(submitted_name = binomial, matched_species = binomial)]
+  matched_scinames <- splist_genus[df_dt, on = .(scientificName = submitted_name), nomatch = NULL, .(submitted_name = i.submitted_name, matched_species = i.submitted_name)]
+  matched_binomials <- splist_genus[df_dt, on = .(binomial = submitted_name), nomatch = NULL, .(submitted_name = i.submitted_name, matched_species = i.submitted_name)]
 
   all_matched_lookup <- unique(data.table::rbindlist(list(matched_scinames, matched_binomials)))
 

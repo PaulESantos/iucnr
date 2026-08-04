@@ -7,6 +7,8 @@
 #' and fuzzy species matching. The output includes matched species along with their IUCN Red List category and criteria.
 #'
 #' @param splist A dataframe or character vector containing species names to be matched.
+#' @param verbose Logical value indicating whether to print informative messages.
+#' Defaults to `getOption("iucnr.verbose", FALSE)`.
 #' @return A dataframe with the following columns:
 #'   - `id`: Row number identifier.
 #'   - `submitted_name`: Original species names from the input.
@@ -18,11 +20,49 @@
 #' iucn_match(c("Panthera uncia", "Cedrela odorata"))
 #' @export
 
-iucn_match <- function(splist) {
-  # Genus-level matching
-  genus_node <- filter_iucn_genus(splist = splist)
+iucn_match <- function(splist, verbose = getOption("iucnr.verbose", FALSE)) {
+  # Normalize input vector for fast lookup
+  if (is.data.frame(splist)) {
+    raw_splist <- if ("submitted_name" %in% names(splist)) splist$submitted_name else splist[[1]]
+  } else {
+    raw_splist <- splist
+  }
 
-  cli::cli_h1("Matching names to IUCN species list")
+  clean_names <- stringr::str_squish(raw_splist) |>
+    stringr::str_trim() |>
+    stringr::str_to_sentence()
+
+  taxon_info <- .get_cached_taxon_info()
+  input_dt <- data.table::data.table(species_key = clean_names)
+  fast_matches <- taxon_info[input_dt, on = .(species_key), mult = "first", nomatch = NULL]
+
+  if (nrow(fast_matches) == length(clean_names)) {
+    if (.is_verbose(verbose)) {
+      exact_n <- length(clean_names)
+      cli::cli_h1("Matching names to IUCN genus list")
+      cli::cli_inform(c("v" = "All input genera were matched successfully ({exact_n} exact, 0 fuzzy)."))
+      cli::cli_h1("Matching names to IUCN species list")
+      cli::cli_inform(c("v" = "All species were matched successfully ({exact_n} exact, 0 fuzzy)."))
+    }
+
+    res_dt <- data.table::data.table(
+      id = seq_along(clean_names),
+      submitted_name = clean_names,
+      matched_species = fast_matches$species_key,
+      redlist_category = dplyr::if_else(is.na(fast_matches$redlist_category), "---", fast_matches$redlist_category),
+      redlist_criteria = "---",
+      internal_taxon_id = fast_matches$internal_taxon_id
+    )
+
+    return(tibble::as_tibble(res_dt))
+  }
+
+  # Genus-level matching fallback
+  genus_node <- filter_iucn_genus(splist = splist, verbose = verbose)
+
+  if (.is_verbose(verbose)) {
+    cli::cli_h1("Matching names to IUCN species list")
+  }
   # Species-level matching
   ## Exact match
   sp_node_1_processed <- genus_node |>
@@ -68,35 +108,26 @@ iucn_match <- function(splist) {
   unmatched_count <- total_species - exact_matches - fuzzy_matches
 
   # Generate message
-  if (unmatched_count == 0) {
-    cli::cli_inform(c(
-      "v" = "All species were matched successfully ({exact_matches} exact, {fuzzy_matches} fuzzy)."
-    ))
-  } else {
-    unmatched_splist <- output |>
-      dplyr::filter(!direct_match_species & !fuzzy_match_species) |>
-      dplyr::pull(submitted_name) |>
-      unique()
+  if (.is_verbose(verbose)) {
+    if (unmatched_count == 0) {
+      cli::cli_inform(c(
+        "v" = "All species were matched successfully ({exact_matches} exact, {fuzzy_matches} fuzzy)."
+      ))
+    } else {
+      unmatched_splist <- output |>
+        dplyr::filter(!direct_match_species & !fuzzy_match_species) |>
+        dplyr::pull(submitted_name) |>
+        unique()
 
-    cli::cli_inform(c(
-      "i" = "{exact_matches} species matched exactly, {fuzzy_matches} matched using fuzzy matching.",
-      "!" = "{unmatched_count} species not matched: {.val {unmatched_splist}}"
-    ))
+      cli::cli_inform(c(
+        "i" = "{exact_matches} species matched exactly, {fuzzy_matches} matched using fuzzy matching.",
+        "!" = "{unmatched_count} species not matched: {.val {unmatched_splist}}"
+      ))
+    }
   }
 
   # Join IUCN status and taxonomy info using data.table
-  taxon_dt <- data.table::as.data.table(iucnrdata::iucn_taxon)
-  taxon_dt[, binomial := dplyr::if_else(!is.na(genus) & !is.na(specificEpithet), paste(genus, specificEpithet), scientificName)]
-
-  threat_dt <- data.table::as.data.table(iucnrdata::iucn_threatstatus)
-
-  threat_summary <- threat_dt[!is.na(threatStatus) & threatStatus != "", .(redlist_category = threatStatus[1]), by = taxonID]
-
-  taxon_sciname <- merge(taxon_dt[, .(species_key = scientificName, taxonID)], threat_summary, by = "taxonID", all.x = TRUE)
-  taxon_binomial <- merge(taxon_dt[, .(species_key = binomial, taxonID)], threat_summary, by = "taxonID", all.x = TRUE)
-
-  taxon_info <- unique(data.table::rbindlist(list(taxon_sciname, taxon_binomial)))
-  taxon_info[, internal_taxon_id := taxonID]
+  taxon_info <- .get_cached_taxon_info()
 
   output_dt <- data.table::as.data.table(output[, c("id", "submitted_name", "matched_species")])
   res_dt <- merge(output_dt, taxon_info, by.x = "matched_species", by.y = "species_key", all.x = TRUE)
