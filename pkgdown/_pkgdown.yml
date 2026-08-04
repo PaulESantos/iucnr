@@ -69,5 +69,5 @@ reference:
       - iucn_genus
 
 development:
-  mode: auto
+  mode: release
 
