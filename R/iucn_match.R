@@ -14,7 +14,6 @@
 #'   - `submitted_name`: Original species names from the input.
 #'   - `matched_species`: Matched species name from the IUCN database (or `---` if not matched).
 #'   - `redlist_category`: Red List category of the matched species (or `---` if not available).
-#'   - `redlist_criteria`: Red List criteria of the matched species (or `---` if not available).
 #'   - `internal_taxon_id`: IUCN taxon identifier (or `NA`).
 #' @examplesIf requireNamespace("iucnrdata", quietly = TRUE)
 #' iucn_match(c("Panthera uncia", "Cedrela odorata"))
@@ -50,7 +49,6 @@ iucn_match <- function(splist, verbose = getOption("iucnr.verbose", FALSE)) {
       submitted_name = clean_names,
       matched_species = fast_matches$species_key,
       redlist_category = dplyr::if_else(is.na(fast_matches$redlist_category), "---", fast_matches$redlist_category),
-      redlist_criteria = "---",
       internal_taxon_id = fast_matches$internal_taxon_id
     )
 
@@ -138,10 +136,9 @@ iucn_match <- function(splist, verbose = getOption("iucnr.verbose", FALSE)) {
   res <- tibble::as_tibble(res_dt) |>
     dplyr::mutate(
       redlist_category = dplyr::if_else(is.na(redlist_category), "---", redlist_category),
-      redlist_criteria = "---",
       matched_species = dplyr::if_else(is.na(matched_species), "---", matched_species)
     ) |>
-    dplyr::select(id, submitted_name, matched_species, redlist_category, redlist_criteria, internal_taxon_id)
+    dplyr::select(id, submitted_name, matched_species, redlist_category, internal_taxon_id)
 
   return(res)
 }

@@ -80,14 +80,6 @@ fauna <- c(
 
 # Retrieve conservation status as a tibble
 get_iucn_status(splist = fauna, format = "tbl")
-#> 
-#> ── Matching names to IUCN genus list ───────────────────────────────────────────
-#> ✔ All input genera were matched successfully (5 exact, 0 fuzzy).
-#> 
-#> 
-#> ── Matching names to IUCN species list ─────────────────────────────────────────
-#> 
-#> ✔ All species were matched successfully (5 exact, 0 fuzzy).
 #> # A tibble: 5 × 5
 #>      id submitted_name       matched_species   redlist_category redlist_criteria
 #>   <int> <chr>                <chr>             <chr>            <chr>           
@@ -102,17 +94,6 @@ Retrieve common names for the same fauna species:
 
 ``` r
 get_iucn_common_name(splist = fauna, format = "tbl")
-#> 
-#> ── Matching names to IUCN genus list ───────────────────────────────────────────
-#> ✔ All input genera were matched successfully (5 exact, 0 fuzzy).
-#> 
-#> 
-#> ── Matching names to IUCN species list ─────────────────────────────────────────
-#> 
-#> ✔ All species were matched successfully (5 exact, 0 fuzzy).
-#> 
-#> 
-#> ── Verifying IUCN data for common names. ───────────────────────────────────────
 #> # A tibble: 5 × 4
 #>      id submitted_name       matched_species      common_name     
 #>   <int> <chr>                <chr>                <chr>           
@@ -140,15 +121,6 @@ flora <- c(
 )
 
 get_iucn_status(splist = flora, format = "tbl")
-#> 
-#> ── Matching names to IUCN genus list ───────────────────────────────────────────
-#> ✔ All input genera were matched successfully (5 exact, 0 fuzzy).
-#> 
-#> 
-#> ── Matching names to IUCN species list ─────────────────────────────────────────
-#> 
-#> ℹ 4 species matched exactly, 0 matched using fuzzy matching.
-#> ! 1 species not matched: "Ceroxylon mequense"
 #> # A tibble: 5 × 5
 #>      id submitted_name        matched_species  redlist_category redlist_criteria
 #>   <int> <chr>                 <chr>            <chr>            <chr>           
@@ -174,14 +146,6 @@ splist_typos <- c(
 )
 
 get_iucn_status(splist = splist_typos, format = "tbl")
-#> 
-#> ── Matching names to IUCN genus list ───────────────────────────────────────────
-#> ✔ All input genera were matched successfully (2 exact, 1 fuzzy).
-#> 
-#> 
-#> ── Matching names to IUCN species list ─────────────────────────────────────────
-#> 
-#> ✔ All species were matched successfully (0 exact, 3 fuzzy).
 #> # A tibble: 3 × 5
 #>      id submitted_name       matched_species   redlist_category redlist_criteria
 #>   <int> <chr>                <chr>             <chr>            <chr>           
@@ -217,27 +181,6 @@ survey_with_iucn <- biodiversity_survey %>%
     iucn_status = get_iucn_status(species_name, format = "vect"),
     common_name = get_iucn_common_name(species_name, format = "vect")
   )
-#> 
-#> ── Matching names to IUCN genus list ───────────────────────────────────────────
-#> ✔ All input genera were matched successfully (5 exact, 0 fuzzy).
-#> 
-#> 
-#> ── Matching names to IUCN species list ─────────────────────────────────────────
-#> 
-#> ✔ All species were matched successfully (5 exact, 0 fuzzy).
-#> 
-#> 
-#> ── Matching names to IUCN genus list ───────────────────────────────────────────
-#> 
-#> ✔ All input genera were matched successfully (5 exact, 0 fuzzy).
-#> 
-#> 
-#> ── Matching names to IUCN species list ─────────────────────────────────────────
-#> 
-#> ✔ All species were matched successfully (5 exact, 0 fuzzy).
-#> 
-#> 
-#> ── Verifying IUCN data for common names. ───────────────────────────────────────
 
 survey_with_iucn
 #> # A tibble: 5 × 4
@@ -249,32 +192,6 @@ survey_with_iucn
 #> 4 Puya raimondii        Flora Endangered      Queen of the Andes
 #> 5 Tremarctos ornatus    Fauna Vulnerable      Andean Bear
 ```
-
-------------------------------------------------------------------------
-
-### 5. New Offline Features / Nuevas Funciones Offline
-
-Filter species directly by IUCN Red List category without API limits:
-
-``` r
-# Fetch all Critically Endangered species in the offline dataset
-cr_species <- get_iucn_by_category("CR")
-
-# Get packaged IUCN dataset version and metadata
-iucn_data_version()
-```
-
-------------------------------------------------------------------------
-
-## Performance & Benchmark / Rendimiento y Comparativa
-
-`iucnr` utilizes pre-indexed in-memory data tables and binary key search (*Fast-Path Direct Lookup*) to deliver sub-2ms query speeds without internet connectivity or rate limits:
-
-| Package | Mode | Query Time (Median) | Acceleration vs API |
-| :--- | :--- | :--- | :--- |
-| `redlist` | Online API | ~996.7 ms | 1.0x (Baseline) |
-| `iucnredlist` | Online API | ~416.5 ms | 2.4x |
-| **`iucnr`** | **Offline Dataset** | **~1.45 ms** | **>680x Faster** |
 
 ------------------------------------------------------------------------
 

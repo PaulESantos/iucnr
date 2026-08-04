@@ -134,7 +134,7 @@ format_df <- function(splist) {
 
 # Silence R CMD check NOTES for data.table non-standard evaluations
 utils::globalVariables(c(
-  "id", "submitted_name", "matched_species", "redlist_category", "redlist_criteria",
+  "id", "submitted_name", "matched_species", "redlist_category",
   "internal_taxon_id", "taxonID", "threatStatus", "species_key", "binomial",
   "genus", "scientificName", "isPreferredName", "vernacularName", "language",
   "or_genus_name", "matched_genus", "direct_match_genus", "fuzzy_match_genus",

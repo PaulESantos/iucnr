@@ -19,7 +19,6 @@ A dataframe with the following columns:
 \item \code{submitted_name}: Original species names from the input.
 \item \code{matched_species}: Matched species name from the IUCN database (or \verb{---} if not matched).
 \item \code{redlist_category}: Red List category of the matched species (or \verb{---} if not available).
-\item \code{redlist_criteria}: Red List criteria of the matched species (or \verb{---} if not available).
 \item \code{internal_taxon_id}: IUCN taxon identifier (or \code{NA}).
 }
 }

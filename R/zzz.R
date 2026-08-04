@@ -9,7 +9,7 @@ utils::globalVariables(c(
   "direct_match_genus", "fuzzy_genus_dist", "fuzzy_match_genus",
   "genus_name", "matched_genus", "or_genus_name", "language",
   "direct_match_species", "fuzzy_match_species", "fuzzy_sp_dist", "id",
-  "matched_species", "redlist_criteria",
+  "matched_species",
   "taxonID", "scientificName", "genus", "threatStatus",
   "isPreferredName", "vernacularName", "occurrenceStatus", "establishmentMeans",
   "binomial", "specificEpithet", "species_match_name"
