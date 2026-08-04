@@ -80,14 +80,14 @@ fauna <- c(
 
 # Retrieve conservation status as a tibble
 get_iucn_status(splist = fauna, format = "tbl")
-#> # A tibble: 5 × 5
-#>      id submitted_name       matched_species   redlist_category redlist_criteria
-#>   <int> <chr>                <chr>             <chr>            <chr>           
-#> 1     1 Panthera onca        Panthera onca     Near Threatened  ---             
-#> 2     2 Tremarctos ornatus   Tremarctos ornat… Vulnerable       ---             
-#> 3     3 Vultur gryphus       Vultur gryphus    Vulnerable       ---             
-#> 4     4 Spheniscus humboldti Spheniscus humbo… Vulnerable       ---             
-#> 5     5 Ambystoma mexicanum  Ambystoma mexica… Critically Enda… ---
+#> # A tibble: 5 × 4
+#>      id submitted_name       matched_species      redlist_category     
+#>   <int> <chr>                <chr>                <chr>                
+#> 1     1 Panthera onca        Panthera onca        Near Threatened      
+#> 2     2 Tremarctos ornatus   Tremarctos ornatus   Vulnerable           
+#> 3     3 Vultur gryphus       Vultur gryphus       Vulnerable           
+#> 4     4 Spheniscus humboldti Spheniscus humboldti Vulnerable           
+#> 5     5 Ambystoma mexicanum  Ambystoma mexicanum  Critically Endangered
 ```
 
 Retrieve common names for the same fauna species:
@@ -121,14 +121,14 @@ flora <- c(
 )
 
 get_iucn_status(splist = flora, format = "tbl")
-#> # A tibble: 5 × 5
-#>      id submitted_name        matched_species  redlist_category redlist_criteria
-#>   <int> <chr>                 <chr>            <chr>            <chr>           
-#> 1     1 Ceroxylon mequense    ---              ---              ---             
-#> 2     2 Swietenia macrophylla Swietenia macro… Endangered       ---             
-#> 3     3 Puya raimondii        Puya raimondii   Endangered       ---             
-#> 4     4 Cedrela odorata       Cedrela odorata  Vulnerable       ---             
-#> 5     5 Polylepis racemosa    Polylepis racem… Data Deficient   ---
+#> # A tibble: 5 × 4
+#>      id submitted_name        matched_species       redlist_category
+#>   <int> <chr>                 <chr>                 <chr>           
+#> 1     1 Ceroxylon mequense    ---                   ---             
+#> 2     2 Swietenia macrophylla Swietenia macrophylla Endangered      
+#> 3     3 Puya raimondii        Puya raimondii        Endangered      
+#> 4     4 Cedrela odorata       Cedrela odorata       Vulnerable      
+#> 5     5 Polylepis racemosa    Polylepis racemosa    Data Deficient
 ```
 
 ------------------------------------------------------------------------
@@ -146,12 +146,12 @@ splist_typos <- c(
 )
 
 get_iucn_status(splist = splist_typos, format = "tbl")
-#> # A tibble: 3 × 5
-#>      id submitted_name       matched_species   redlist_category redlist_criteria
-#>   <int> <chr>                <chr>             <chr>            <chr>           
-#> 1     1 Pantera onca         Panthera onca     Near Threatened  ---             
-#> 2     2 Puya raimondi        Puya raimondii    Endangered       ---             
-#> 3     3 Escallonia ressinosa Escallonia resin… Near Threatened  ---
+#> # A tibble: 3 × 4
+#>      id submitted_name       matched_species     redlist_category
+#>   <int> <chr>                <chr>               <chr>           
+#> 1     1 Pantera onca         Panthera onca       Near Threatened 
+#> 2     2 Puya raimondi        Puya raimondii      Endangered      
+#> 3     3 Escallonia ressinosa Escallonia resinosa Near Threatened
 ```
 
 ------------------------------------------------------------------------
