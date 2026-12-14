@@ -26,8 +26,6 @@ get_iucn_by_category <- function(category = c("CR", "EN", "VU"),
                                  format = "tbl") {
   valid_formats <- c("tbl", "vect")
 
-  # Ensure iucn data is available
-  .iucnr_available()
 
   # Validate `category` argument
   if (missing(category) || is.null(category) || !is.character(category) || length(category) == 0) {

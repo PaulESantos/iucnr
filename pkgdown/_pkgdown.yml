@@ -29,7 +29,7 @@ navbar:
   components:
     intro:
       text: Get Started
-      href: index.html
+      href: articles/getting-started.html
     reference:
       text: Reference
       href: reference/index.html
@@ -64,11 +64,11 @@ reference:
       - species_direct_match
       - species_fuzzy_match
 
-  - title: "Package Utilities & Data"
-    desc: "System metadata and bundled reference data."
+  - title: "Package and data version"
+    desc: "Identify the GBIF snapshot installed through iucnrdata."
     contents:
+      - iucnr-package
       - iucn_data_version
-      - iucn_genus
 
 development:
   mode: release

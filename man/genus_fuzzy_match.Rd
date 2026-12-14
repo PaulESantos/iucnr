@@ -21,7 +21,7 @@ Returns a \code{tibble} with aditional columns with information aboout fuzzy mat
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 
 Tries to fuzzy match the genus name from the input dataset to the
-IUCN genus list (\code{iucnr::iucn_genus}).
+IUCN genus list (active taxonomy).
 Uses \code{fuzzyjoin::stringdist_left_join()} for approximate string matching,
 allowing for minor differences in the genus names.
 }

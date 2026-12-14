@@ -15,7 +15,6 @@ test_that("get_iucn_by_category valida argumentos requeridos", {
 test_that("get_iucn_by_category valida el argumento format", {
   local_mocked_bindings(
     .iucnr_available = function() TRUE,
-    .iucnr_fresh = function() TRUE,
     .package = "iucnr"
   )
 

@@ -6,5 +6,5 @@ bibentry(
   title = "iucnr: IUCN Red List Data",
   year = "2026",
   url = "https://paulesantos.github.io/iucnr/",
-  footer = "To cite the IUCN dataset, please use: \nIUCN. 2026. The IUCN Red List of Threatened Species. Version 2026-1. Data retrieved from GBIF (https://www.gbif.org/dataset/19491596-35ae-4a91-9a98-85cf505f1bd3)."
+  footer = "Cite the data source separately. Use iucn_data_version(TRUE) to identify the active release."
 )

@@ -39,10 +39,19 @@ nombres comunes o vernáculos preferidos sin requerir claves de API.
 
 ------------------------------------------------------------------------
 
+## Data source / Fuente de datos
+
+All queries use the [GBIF snapshot](https://doi.org/10.15468/0qnb58) installed
+through `iucnrdata`. Check the installed edition with `iucn_data_version(TRUE)`.
+MIT covers the code. The GBIF data are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Todas las consultas usan la base instalada con `iucnrdata`. La importación
+de archivos personales queda pendiente de validar su estructura.
+
 ## Installation / Instalación
 
-To ensure access to the full IUCN database offline, install the data
-package `iucnrdata` from R-Universe:
+To run queries, install `iucnrdata` from R-Universe:
 
 ``` r
 install.packages(
@@ -197,34 +206,7 @@ survey_with_iucn
 
 ## Citation / Citación
 
-When using information from the IUCN Red List retrieved via `iucnr` in
-your scientific publications or reports, please cite the underlying IUCN
-dataset:
-
-> IUCN. 2026. The IUCN Red List of Threatened Species. Version 2026-1.
-> Data retrieved via GBIF
-> (<https://www.gbif.org/dataset/19491596-35ae-4a91-9a98-85cf505f1bd3>).
-
-For package citation in R:
-
-``` r
-citation("iucnr")
-#> To cite iucnr in publications use:
-#> 
-#>   Santos-Andrade Paul E. (2026). iucnr: IUCN Red List Data.
-#> 
-#> A BibTeX entry for LaTeX users is
-#> 
-#>   @Manual{,
-#>     author = {Paul E. Santos Andrade},
-#>     title = {iucnr: IUCN Red List Data},
-#>     year = {2026},
-#>     url = {https://paulesantos.github.io/iucnr/},
-#>   }
-#> 
-#> To cite the IUCN dataset, please use: IUCN. 2026. The IUCN Red List of
-#> Threatened Species. Version 2026-1. Data retrieved from GBIF
-#> (https://www.gbif.org/dataset/19491596-35ae-4a91-9a98-85cf505f1bd3).
-```
-
-------------------------------------------------------------------------
+Use `citation("iucnr")` for the software and `iucn_data_version(TRUE)` to
+identify the source. For the bundled GBIF edition, use `citation("iucnrdata")`
+with iucnrdata 0.2.0 or later. Older providers without release metadata
+return `NA` for the data version.

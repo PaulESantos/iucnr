@@ -24,8 +24,6 @@
 get_iucn_status <- function(splist, format = "vect", verbose = getOption("iucnr.verbose", FALSE)) {
   valid_formats <- c("tbl", "vect")
 
-  # Ensure iucn data is available
-  .iucnr_available()
 
   # Validate `splist` input
   if (missing(splist) || !is.character(splist) || length(splist) == 0) {

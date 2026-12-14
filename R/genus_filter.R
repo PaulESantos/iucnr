@@ -16,12 +16,11 @@
 #' @details
 #' The function:
 #' - Matches the genus names in `or_genus_name` to the IUCN genus dataset
-#' (`iucnr::iucn_genus`).
+#' (active taxonomy).
 #' - Combines matched and unmatched rows, adding a boolean indicator
 #' column (`direct_match_genus`) to show match status.
 #'
-#' The reference dataset `iucnr::iucn_genus` is an internal dataset included
-#' in the `iucrn` package.
+#' The genus index follows the active data source.
 #' @examplesIf requireNamespace("iucnrdata", quietly = TRUE)
 #' df <- iucnr:::format_df(c("Panthera uncia", "Cedrela odorata"))
 #' genus_exact_match(df)
@@ -73,7 +72,7 @@ genus_exact_match <- function(df) {
 #' `r lifecycle::badge("experimental")`
 #'
 #' Tries to fuzzy match the genus name from the input dataset to the
-#' IUCN genus list (`iucnr::iucn_genus`).
+#' IUCN genus list (active taxonomy).
 #' Uses `fuzzyjoin::stringdist_left_join()` for approximate string matching,
 #' allowing for minor differences in the genus names.
 #'
@@ -125,7 +124,7 @@ genus_fuzzy_match <- function(df) {
     df <- df |>
       dplyr::mutate(fuzzy_genus_dist = NULL)
   }
-  genera_list <- iucnr::iucn_genus
+  genera_list <- tibble::as_tibble(.get_cached_genus_dt())
 
   unique_genera <- df |>
     dplyr::select(or_genus_name) |>

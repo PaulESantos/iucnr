@@ -28,13 +28,12 @@ genus dataset and returns a tibble with the matching status.
 The function:
 \itemize{
 \item Matches the genus names in \code{or_genus_name} to the IUCN genus dataset
-(\code{iucnr::iucn_genus}).
+(active taxonomy).
 \item Combines matched and unmatched rows, adding a boolean indicator
 column (\code{direct_match_genus}) to show match status.
 }
 
-The reference dataset \code{iucnr::iucn_genus} is an internal dataset included
-in the \code{iucrn} package.
+The genus index follows the active data source.
 }
 \examples{
 \dontshow{if (requireNamespace("iucnrdata", quietly = TRUE)) withAutoprint(\{ # examplesIf}

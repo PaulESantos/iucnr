@@ -11,8 +11,10 @@ export(iucn_data_version)
 export(iucn_match)
 export(species_direct_match)
 export(species_fuzzy_match)
-importFrom(data.table,":=")
-importFrom(data.table,as.data.table)
-importFrom(data.table,rbindlist)
-importFrom(data.table,setorder)
+importFrom(data.table,
+  ":=",
+  as.data.table,
+  rbindlist,
+  setorder
+)
 importFrom(lifecycle,deprecated)

@@ -12,7 +12,6 @@
 ^iucn-2022-1 (1).zip
 ^raw_data
 ^new_base_code
-^tests
 ^\.agents
 ^source-data$
 ^deprecated$

@@ -1,3 +1,8 @@
+# iucnr 0.1.0
+
+* All queries use the GBIF snapshot installed through iucnrdata.
+* Read the snapshot version offline and use the corresponding genus index.
+
 # iucnr 0.0.3
 
 * Updated package version to `0.0.3`.

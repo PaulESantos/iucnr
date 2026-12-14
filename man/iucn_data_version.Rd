@@ -2,31 +2,17 @@
 % Please edit documentation in R/iucn_data_version.R
 \name{iucn_data_version}
 \alias{iucn_data_version}
-\title{Identify Version of Packaged IUCN Data Snapshot}
+\title{Identify the installed GBIF snapshot offline}
 \usage{
 iucn_data_version(details = FALSE)
 }
 \arguments{
-\item{details}{A logical value. If \code{FALSE} (default), returns a character string
-with the IUCN Red List data version (e.g., \code{"Version 2026-1"}). If \code{TRUE}, returns
-a tibble with detailed version metadata including data version, package version,
-freshness status, and data source URL.}
+\item{details}{Return a metadata tibble instead of a version string.}
 }
 \value{
-Depending on \code{details}: a character string or a tibble containing version metadata.
+A character string or a tibble.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
-
-Returns information about the version of the IUCN Red List data snapshot
-packaged and available in the offline environment (\code{iucnrdata}).
-}
-\examples{
-\dontshow{if (requireNamespace("iucnrdata", quietly = TRUE)) withAutoprint(\{ # examplesIf}
-# Get version string
-iucn_data_version()
-
-# Get detailed version metadata
-iucn_data_version(details = TRUE)
-\dontshow{\}) # examplesIf}
+Older versions of iucnrdata without snapshot
+metadata return NA. Freshness is unknown without an online comparison.
 }

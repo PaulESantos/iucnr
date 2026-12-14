@@ -106,7 +106,13 @@ format_df <- function(splist) {
 #' @keywords internal
 .get_cached_genus_dt <- function() {
   if (is.null(.pkgenv[["cached_genus_dt"]])) {
-    genus_dt <- data.table::as.data.table(iucnr::iucn_genus)
+    .iucnr_available()
+    if ("iucn_snapshot" %in% getNamespaceExports("iucnrdata")) {
+      genera <- iucnrdata::iucn_genus$genus_name
+    } else {
+      genera <- unique(.get_cached_taxon_dt()$genus)
+    }
+    genus_dt <- data.table::data.table(genus_name = genera[!is.na(genera) & nzchar(genera)])
     data.table::setkey(genus_dt, genus_name)
     .pkgenv[["cached_genus_dt"]] <- genus_dt
   }

@@ -1,5 +1,7 @@
 # tests/testthat/test-genus_filter.R
 
+skip_if_not_installed("iucnrdata")
+
 test_that("genus_exact_match identifica generos validos en iucn_genus", {
   df <- format_df(c("Panthera uncia", "GenusInexistente12345"))
   res <- genus_exact_match(df)

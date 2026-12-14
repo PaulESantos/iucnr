@@ -21,7 +21,6 @@ test_that("get_iucn_status valida el argumento format", {
   # Omitir verificacion iucnr_available si no estuviera iucnrdata para probar argumentos
   local_mocked_bindings(
     .iucnr_available = function() TRUE,
-    .iucnr_fresh = function() TRUE,
     .package = "iucnr"
   )
 

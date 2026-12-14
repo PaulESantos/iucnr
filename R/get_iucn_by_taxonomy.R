@@ -40,8 +40,6 @@ get_iucn_by_taxonomy <- function(kingdom = NULL,
                                  format = "tbl") {
   valid_formats <- c("tbl", "vect")
 
-  # Ensure iucn data is available
-  .iucnr_available()
 
   # Validate that at least one taxonomic rank argument is supplied
   if (is.null(kingdom) && is.null(phylum) && is.null(class) &&
