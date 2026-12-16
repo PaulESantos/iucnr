@@ -36,9 +36,9 @@ utils::globalVariables(c(
 }
 
 .iucnr_available <- function() {
-  if (!requireNamespace("iucnrdata", quietly = TRUE)) {
+  if (is.null(.pkgenv$local) && !requireNamespace("iucnrdata", quietly = TRUE)) {
     cli::cli_abort(c(
-      "All queries require the {.pkg iucnrdata} package.",
+      "Install {.pkg iucnrdata} or select a personal export with iucn_use_local().",
       "i" = "Install it from {.url https://paulesantos.r-universe.dev/iucnrdata}."
     ))
   }

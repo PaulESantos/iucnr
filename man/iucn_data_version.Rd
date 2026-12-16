@@ -2,7 +2,7 @@
 % Please edit documentation in R/iucn_data_version.R
 \name{iucn_data_version}
 \alias{iucn_data_version}
-\title{Identify the installed GBIF snapshot offline}
+\title{Identify the active IUCN data source offline}
 \usage{
 iucn_data_version(details = FALSE)
 }
@@ -13,6 +13,12 @@ iucn_data_version(details = FALSE)
 A character string or a tibble.
 }
 \description{
-Older versions of iucnrdata without snapshot
-metadata return NA. Freshness is unknown without an online comparison.
+Returns the installed GBIF snapshot version when the provider exposes release
+metadata. With older versions of iucnrdata, the data version is NA and
+queries remain available. For a personal CSV source, the version is the
+value supplied to iucn_use_local(). Freshness is reported as NA because
+this function does not perform an online comparison.
+}
+\seealso{
+\code{\link[=iucn_use_local]{iucn_use_local()}}
 }

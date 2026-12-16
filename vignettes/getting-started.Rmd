@@ -34,17 +34,42 @@ By pairing with the local data provider package **`iucnrdata`**, `iucnr` enables
 
 ## Data source / Fuente de datos
 
-All queries use the [GBIF snapshot](https://doi.org/10.15468/0qnb58) installed
+By default, queries use the [GBIF snapshot](https://doi.org/10.15468/0qnb58) installed
 through `iucnrdata`. Check the installed edition with `iucn_data_version(TRUE)`.
 MIT covers the code. The GBIF data are licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Todas las consultas usan la base instalada con `iucnrdata`. La importación
-de archivos personales queda pendiente de validar su estructura.
+La fuente predeterminada es iucnrdata. Para utilizar una descarga personal
+2026-2 con la estructura validada, extrae los CSV y selecciona la carpeta.
+
+```r
+iucn_use_local("D:/IUCN/2026-2", version = "2026-2")
+iucn_data_version(TRUE)
+get_iucn_status("Panthera uncia")
+get_iucn_by_category("EN")
+get_iucn_by_taxonomy(genus = "Panthera")
+get_iucn_common_name("Panthera uncia")
+iucn_reset_data()
+```
+
+Se requieren simple_summary.csv y taxonomy.csv. common_names.csv permite consultar nombres
+comunes. Se usan evaluaciones globales de especies. Los sinónimos y registros
+infraespecíficos y las subpoblaciones quedan fuera de esta importación. La coincidencia aproximada
+usa únicamente los nombres de la descarga, por lo que debe revisarse,
+especialmente si es parcial. La versión es declarada por el usuario.
+La selección dura la sesión de R. iucn_reset_data() restaura iucnrdata.
+
+## Provider compatibility
+
+The genus index is derived from the active taxonomy. Older versions of
+iucnrdata remain usable when they provide the supported taxonomic tables.
+If the provider has no snapshot metadata, iucn_data_version() returns NA.
+For personal CSVs, it returns the release supplied to iucn_use_local().
+The detailed is_fresh field is NA because this query runs offline.
 
 ## Installation
 
-To run queries, install `iucnrdata` from R-Universe:
+For the default GBIF provider, install `iucnrdata` from R-Universe:
 
 ```r
 install.packages(

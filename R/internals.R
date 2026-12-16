@@ -55,7 +55,7 @@ format_df <- function(splist) {
 .get_cached_taxon_dt <- function() {
   if (is.null(.pkgenv[["cached_taxon_dt"]])) {
     .iucnr_available()
-    taxon_dt <- data.table::as.data.table(iucnrdata::iucn_taxon)
+    taxon_dt <- data.table::as.data.table(.active_table("iucn_taxon"))
     taxon_dt[, binomial := dplyr::if_else(!is.na(genus) & !is.na(specificEpithet), paste(genus, specificEpithet), scientificName)]
     data.table::setkey(taxon_dt, genus, scientificName, binomial, taxonID)
     .pkgenv[["cached_taxon_dt"]] <- taxon_dt
@@ -67,7 +67,7 @@ format_df <- function(splist) {
 .get_cached_threat_dt <- function() {
   if (is.null(.pkgenv[["cached_threat_dt"]])) {
     .iucnr_available()
-    threat_dt <- data.table::as.data.table(iucnrdata::iucn_threatstatus)
+    threat_dt <- data.table::as.data.table(.active_table("iucn_threatstatus"))
     data.table::setkey(threat_dt, taxonID, threatStatus)
     .pkgenv[["cached_threat_dt"]] <- threat_dt
   }
@@ -107,11 +107,7 @@ format_df <- function(splist) {
 .get_cached_genus_dt <- function() {
   if (is.null(.pkgenv[["cached_genus_dt"]])) {
     .iucnr_available()
-    if ("iucn_snapshot" %in% getNamespaceExports("iucnrdata")) {
-      genera <- iucnrdata::iucn_genus$genus_name
-    } else {
-      genera <- unique(.get_cached_taxon_dt()$genus)
-    }
+    genera <- unique(.get_cached_taxon_dt()$genus)
     genus_dt <- data.table::data.table(genus_name = genera[!is.na(genera) & nzchar(genera)])
     data.table::setkey(genus_dt, genus_name)
     .pkgenv[["cached_genus_dt"]] <- genus_dt
@@ -123,7 +119,7 @@ format_df <- function(splist) {
 .get_cached_vernacular_dt <- function() {
   if (is.null(.pkgenv[["cached_vernacular_dt"]])) {
     .iucnr_available()
-    vernacular_dt <- data.table::as.data.table(iucnrdata::iucn_vernacularname)
+    vernacular_dt <- data.table::as.data.table(.active_table("iucn_vernacularname"))
     data.table::setkey(vernacular_dt, taxonID)
     .pkgenv[["cached_vernacular_dt"]] <- vernacular_dt
   }

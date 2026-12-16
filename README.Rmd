@@ -29,27 +29,52 @@ Welcome to `iucnr`, an R package designed for researchers, ecologists, and conse
 
 By pairing with the local data provider `iucnrdata`, `iucnr` allows users to perform exact and fuzzy taxonomic matching for species lists, retrieve IUCN Red List conservation statuses, and fetch preferred vernacular (common) names without needing an API key or an active internet connection.
 
-### Versión en Español
+### VersiÃ³n en EspaÃ±ol
 
-Bienvenido a `iucnr`, un paquete de R diseñado para investigadores, ecólogos y conservacionistas que buscan consultar e integrar datos de la **Lista Roja de Especies Amenazadas de la UICN** de forma eficiente y sin necesidad de conexión a internet.
+Bienvenido a `iucnr`, un paquete de R diseÃ±ado para investigadores, ecÃ³logos y conservacionistas que buscan consultar e integrar datos de la **Lista Roja de Especies Amenazadas de la UICN** de forma eficiente y sin necesidad de conexiÃ³n a internet.
 
-Al combinarse con el paquete de datos local `iucnrdata`, `iucnr` permite realizar emparejamientos taxonómicos exactos y aproximados (fuzzy matching) para listas de especies de **flora y fauna**, obtener categorías de conservación de la Lista Roja de la UICN y recuperar nombres comunes o vernáculos preferidos sin requerir claves de API.
+Al combinarse con el paquete de datos local `iucnrdata`, `iucnr` permite realizar emparejamientos taxonÃ³micos exactos y aproximados (fuzzy matching) para listas de especies de **flora y fauna**, obtener categorÃ­as de conservaciÃ³n de la Lista Roja de la UICN y recuperar nombres comunes o vernÃ¡culos preferidos sin requerir claves de API.
 
 ---
 
 ## Data source / Fuente de datos
 
-All queries use the [GBIF snapshot](https://doi.org/10.15468/0qnb58) installed
+By default, queries use the [GBIF snapshot](https://doi.org/10.15468/0qnb58) installed
 through `iucnrdata`. Check the installed edition with `iucn_data_version(TRUE)`.
 MIT covers the code. The GBIF data are licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Todas las consultas usan la base instalada con `iucnrdata`. La importación
-de archivos personales queda pendiente de validar su estructura.
+La fuente predeterminada es iucnrdata. Para utilizar una descarga personal
+2026-2 con la estructura validada, extrae los CSV y selecciona la carpeta.
 
-## Installation / Instalación
+```r
+iucn_use_local("D:/IUCN/2026-2", version = "2026-2")
+iucn_data_version(TRUE)
+get_iucn_status("Panthera uncia")
+get_iucn_by_category("EN")
+get_iucn_by_taxonomy(genus = "Panthera")
+get_iucn_common_name("Panthera uncia")
+iucn_reset_data()
+```
 
-To run queries, install `iucnrdata` from R-Universe:
+Se requieren simple_summary.csv y taxonomy.csv. common_names.csv permite consultar nombres
+comunes. Se usan evaluaciones globales de especies. Los sinónimos y registros
+infraespecíficos y las subpoblaciones quedan fuera de esta importación. La coincidencia aproximada
+usa únicamente los nombres de la descarga, por lo que debe revisarse,
+especialmente si es parcial. La versión es declarada por el usuario.
+La selección dura la sesión de R. iucn_reset_data() restaura iucnrdata.
+
+## Provider compatibility
+
+The genus index is derived from the active taxonomy. Older versions of
+iucnrdata remain usable when they provide the supported taxonomic tables.
+If the provider has no snapshot metadata, iucn_data_version() returns NA.
+For personal CSVs, it returns the release supplied to iucn_use_local().
+The detailed is_fresh field is NA because this query runs offline.
+
+## Installation / InstalaciÃ³n
+
+For the default GBIF provider, install `iucnrdata` from R-Universe:
 
 ```r
 install.packages(
@@ -102,11 +127,11 @@ Retrieve IUCN data for threatened, vulnerable, or key plant species (trees, palm
 
 ```{r flora-status}
 flora <- c(
-  "Ceroxylon mequense",     # Quindío Wax Palm / Palma de cera
+  "Ceroxylon mequense",     # QuindÃ­o Wax Palm / Palma de cera
   "Swietenia macrophylla",  # Big-leaf Mahogany / Caoba
   "Puya raimondii",        # Queen of the Andes / Titanca
   "Cedrela odorata",       # Spanish Cedar / Cedro amargo
-  "Polylepis racemosa"     # Quenoa / Queñua tree
+  "Polylepis racemosa"     # Quenoa / QueÃ±ua tree
 )
 
 get_iucn_status(splist = flora, format = "tbl")
@@ -114,7 +139,7 @@ get_iucn_status(splist = flora, format = "tbl")
 
 ---
 
-### 3. Handling Typos with Fuzzy Matching / Coincidencia con Errores Tipográficos
+### 3. Handling Typos with Fuzzy Matching / Coincidencia con Errores TipogrÃ¡ficos
 
 `iucnr` automatically resolves typographical errors in species names using string distance algorithm (`max_dist = 1`):
 
@@ -160,7 +185,7 @@ survey_with_iucn
 
 ---
 
-## Citation / Citación
+## Citation / CitaciÃ³n
 
 Use `citation("iucnr")` for the software and `iucn_data_version(TRUE)` to
 identify the source. For the bundled GBIF edition, use `citation("iucnrdata")`

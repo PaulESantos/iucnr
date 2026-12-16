@@ -9,6 +9,8 @@ export(get_iucn_common_name)
 export(get_iucn_status)
 export(iucn_data_version)
 export(iucn_match)
+export(iucn_reset_data)
+export(iucn_use_local)
 export(species_direct_match)
 export(species_fuzzy_match)
 importFrom(data.table,

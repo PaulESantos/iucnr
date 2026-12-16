@@ -18,7 +18,7 @@ test_that("iucn_data_version retorna la version como cadena de texto (details = 
   ver_str <- iucn_data_version(details = FALSE)
   expect_type(ver_str, "character")
   if ("iucn_snapshot" %in% getNamespaceExports("iucnrdata")) {
-    expect_identical(ver_str, paste("Version", iucnrdata::iucn_snapshot()$Version))
+    expect_identical(ver_str, paste("Version", getExportedValue("iucnrdata", "iucn_snapshot")()$Version))
   } else {
     expect_identical(ver_str, NA_character_)
   }

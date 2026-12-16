@@ -6,7 +6,7 @@
 \alias{iucnr-package}
 \title{iucnr: Match Species Names to 'IUCN' Red List Data}
 \description{
-Facilitates matching species names with the International Union for Conservation of Nature ('IUCN') Red List of Threatened Species data. Streamlines determining conservation statuses and vernacular names through exact and fuzzy taxonomic matching. Designed to support biodiversity research and conservation planning using the GBIF snapshot distributed through the 'iucnrdata' package.
+Facilitates matching species names with the International Union for Conservation of Nature ('IUCN') Red List of Threatened Species data. Streamlines determining conservation statuses and vernacular names through exact and fuzzy taxonomic matching. Designed to support biodiversity research and conservation planning using the GBIF snapshot available through 'iucnrdata' or validated personal CSV exports.
 }
 \seealso{
 Useful links:

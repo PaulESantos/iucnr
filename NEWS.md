@@ -1,7 +1,9 @@
 # iucnr 0.1.0
 
-* All queries use the GBIF snapshot installed through iucnrdata.
-* Read the snapshot version offline and use the corresponding genus index.
+* GBIF remains the default. Add validated personal CSV imports through iucn_use_local() and restore GBIF with iucn_reset_data().
+* Read release metadata offline when available and derive the genus index from the active taxonomy.
+* Preserve compatibility with older iucnrdata providers without snapshot metadata.
+* Declare withr as a suggested dependency for tests.
 
 # iucnr 0.0.3
 

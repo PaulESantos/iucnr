@@ -20,7 +20,7 @@
 #' - Combines matched and unmatched rows, adding a boolean indicator
 #' column (`direct_match_genus`) to show match status.
 #'
-#' The genus index follows the active data source.
+#' The genus index is derived from the active taxonomy and cached for the session.
 #' @examplesIf requireNamespace("iucnrdata", quietly = TRUE)
 #' df <- iucnr:::format_df(c("Panthera uncia", "Cedrela odorata"))
 #' genus_exact_match(df)

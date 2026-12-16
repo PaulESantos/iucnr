@@ -65,9 +65,10 @@ reference:
       - species_fuzzy_match
 
   - title: "Package and data version"
-    desc: "Identify the GBIF snapshot installed through iucnrdata."
+    desc: "Select a data source and inspect its release metadata."
     contents:
       - iucnr-package
+      - iucn_use_local
       - iucn_data_version
 
 development:

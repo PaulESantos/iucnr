@@ -33,7 +33,7 @@ The function:
 column (\code{direct_match_genus}) to show match status.
 }
 
-The genus index follows the active data source.
+The genus index is derived from the active taxonomy and cached for the session.
 }
 \examples{
 \dontshow{if (requireNamespace("iucnrdata", quietly = TRUE)) withAutoprint(\{ # examplesIf}
